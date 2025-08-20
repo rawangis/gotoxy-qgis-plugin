@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GoToXYDialogBase</class>
+ <widget class="QDialog" name="GoToXYDialogBase">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>500</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>500</width>
+    <height>550</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Go To XY Coordinates</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>icon.png</normaloff>icon.png</iconset>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>10</number>
+   </property>
+   <property name="leftMargin">
+    <number>15</number>
+   </property>
+   <property name="topMargin">
+    <number>15</number>
+   </property>
+   <property name="rightMargin">
+    <number>15</number>
+   </property>
+   <property name="bottomMargin">
+    <number>15</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="titleLabel">
+     <property name="text">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:600;&quot;&gt;Navigate to Coordinates&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="coordinatesGroupBox">
+     <property name="title">
+      <string>Coordinate Input</string>
+     </property>
+     <layout class="QGridLayout" name="coordinatesGridLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelX">
+        <property name="text">
+         <string>X Coordinate:</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignVCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="lineEditX">
+        <property name="toolTip">
+         <string>Enter X coordinate (longitude/easting)</string>
+        </property>
+        <property name="placeholderText">
+         <string>Enter X coordinate</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelY">
+        <property name="text">
+         <string>Y Coordinate:</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignVCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="lineEditY">
+        <property name="toolTip">
+         <string>Enter Y coordinate (latitude/northing)</string>
+        </property>
+        <property name="placeholderText">
+         <string>Enter Y coordinate</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="crsGroupBox">
+     <property name="title">
+      <string>Coordinate Reference System</string>
+     </property>
+     <layout class="QVBoxLayout" name="crsVerticalLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QComboBox" name="crsComboBox">
+        <property name="toolTip">
+         <string>Select the coordinate reference system for your input coordinates</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblSelectedCRS">
+        <property name="text">
+         <string>Selected CRS information will appear here</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="styleSheet">
+         <string>QLabel { color: #666; font-style: italic; }</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="layerGroupBox">
+     <property name="title">
+      <string>Layer Selection (Optional)</string>
+     </property>
+     <layout class="QVBoxLayout" name="layerVerticalLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <item>
+       <widget class="QComboBox" name="comboLayer">
+        <property name="toolTip">
+         <string>Select a layer to use its CRS automatically</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="layerHelpLabel">
+        <property name="text">
+         <string>Selecting a layer will automatically set the CRS to match the layer's coordinate system</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+        <property name="styleSheet">
+         <string>QLabel { color: #666; font-size: 9pt; }</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="actionsGroupBox">
+     <property name="title">
+      <string>Actions</string>
+     </property>
+     <layout class="QGridLayout" name="actionsGridLayout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QPushButton" name="btnZoom">
+        <property name="text">
+         <string>Zoom to Location</string>
+        </property>
+        <property name="toolTip">
+         <string>Zoom the map to the specified coordinates</string>
+        </property>
+        <property name="minimumHeight">
+         <number>35</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QPushButton" name="btnAddPoint">
+        <property name="text">
+         <string>Add Point</string>
+        </property>
+        <property name="toolTip">
+         <string>Add a point marker at the specified coordinates</string>
+        </property>
+        <property name="minimumHeight">
+         <number>35</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <widget class="QPushButton" name="btnToggleLabels">
+        <property name="text">
+         <string>Toggle Point Labels</string>
+        </property>
+        <property name="toolTip">
+         <string>Show or hide labels on existing points</string>
+        </property>
+        <property name="minimumHeight">
+         <number>35</number>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="historyGroupBox">
+     <property name="title">
+      <string>Recent Coordinates</string>
+     </property>
+     <layout class="QVBoxLayout" name="historyVerticalLayout">
+      <item>
+       <widget class="QListWidget" name="listHistory">
+        <property name="toolTip">
+         <string>Double-click on a coordinate to navigate to it</string>
+        </property>
+        <property name="maximumHeight">
+         <number>120</number>
+        </property>
+        <property name="alternatingRowColors">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>10</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="button_box">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Close</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>button_box</sender>
+   <signal>rejected()</signal>
+   <receiver>GoToXYDialogBase</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>316</x>
+     <y>260</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>286</x>
+     <y>274</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>
+
